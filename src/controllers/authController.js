@@ -1,0 +1,12 @@
+const User = require("../models/User");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+exports.register = async (req, res) => { const { username, email, password } = req.body;
+const hash = await bcrypt.hash(password, 10);
+const user = await User.create({ username, email, passwordHash: hash });
+res.status(201).json({ id: user._id, email: user.email }); };
+exports.login = async (req, res) => { const { email, password } = req.body;
+const user = await User.findOne({ email });
+if (!user || !await bcrypt.compare(password, user.passwordHash)) return res.status(401).json({ error: "Invalid credentials" });
+const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET || "secret");
+res.json({ token }); };
