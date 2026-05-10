@@ -1,0 +1,10 @@
+const express = require("express");
+const connectDB = require("./config/database");
+const authRoutes = require("./routes/authRoutes");
+const fileRoutes = require("./routes/fileRoutes");
+const app = express();
+app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/files", fileRoutes);
+connectDB();
+module.exports = app;
