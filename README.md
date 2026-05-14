@@ -11,6 +11,7 @@ This project is built using Express.js MVC architecture with MongoDB persistence
 - SHA-256 chunk checksum verification
 - Memory buffer file ingestion pipeline
 - Role-based authorization layers
+- DELETE endpoint for file eviction
 
 ## Setup Instructions
 
