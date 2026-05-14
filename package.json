@@ -1,6 +1,6 @@
 {
   "name": "cloud-vault-storage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "dependencies": {
     "express": "^4.19.2",
     "mongoose": "^8.4.0",
@@ -8,5 +8,8 @@
     "bcryptjs": "^2.4.3",
     "multer": "^1.4.5-lts.1",
     "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
   }
 }
